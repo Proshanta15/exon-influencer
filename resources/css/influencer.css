@@ -1,0 +1,993 @@
+.influencer_section {
+    max-width: 1540px;
+    margin: 0 auto;
+}
+#influncer_body {
+    margin-bottom: 30px;
+}
+#influncer_body .img-mixer {
+    background: #fff;
+    padding: 0px 10px;
+}
+.influncer_title h1 {
+    font-weight: 400;
+    font-size: 30px;
+    margin: 30px 0px 15px 0px;
+    letter-spacing: 0%;
+    line-height: 100%;
+    color: #0a0a0a;
+}
+.gallery_menu ul li::after,
+.gallery_menu ul li:last-child::after {
+    background: #ddd;
+    height: 35px;
+    right: -32px;
+    position: absolute;
+    top: -7px;
+    content: "";
+}
+
+.gallery_img .img_part img {
+    height: 400px;
+    -o-object-fit: cover;
+    object-fit: cover;
+}
+
+.modal_ins_name_icon i {
+    font-size: 20px;
+}
+
+.gallery_menu ul {
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin: 30px 0;
+}
+
+.gallery_menu ul li {
+    margin: 0 30px;
+    position: relative;
+    cursor: pointer;
+}
+
+.gallery_menu ul li::after {
+    width: 1px;
+}
+
+.gallery_menu ul li:last-child::after {
+    width: 0;
+}
+
+.gallery_items {
+    display: -ms-grid;
+    display: grid;
+    -ms-grid-columns: 1fr 10px 1fr 10px 1fr 10px 1fr;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 10px;
+    min-height: 200px;
+}
+
+.gallery_items .gallery_item {
+    -webkit-transition:
+        -webkit-transform 0.5s,
+        opacity 0.5s,
+        color 0.5s,
+        background-color 0.5s,
+        border-color 0.5s,
+        box-shadow 0.5s;
+    -o-transition:
+        transform 0.5s,
+        opacity 0.5s,
+        color 0.5s,
+        background-color 0.5s,
+        border-color 0.5s,
+        box-shadow 0.5s;
+    transition:
+        transform 0.5s,
+        opacity 0.5s,
+        color 0.5s,
+        background-color 0.5s,
+        border-color 0.5s,
+        box-shadow 0.5s;
+    cursor: pointer;
+}
+
+.gallery_img .img_part {
+    width: 100%;
+    overflow: hidden;
+    height: 400px;
+    position: relative;
+    border-radius: 0px;
+}
+
+.gallery_img .img_part svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 50px;
+}
+
+.gallery_img .img_part iframe {
+    width: 100% !important;
+    height: 400px !important;
+}
+
+.gallery_img .gallery_cart {
+    position: absolute;
+    bottom: 4px;
+    right: 52px;
+    border-radius: 20px;
+    overflow: hidden;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    z-index: 99;
+}
+
+.gallery_img .gallery_cart svg {
+    font-size: 25px;
+    color: #cbc7bf;
+}
+
+.gallery_img .gallery_cart p {
+    font-size: 14px;
+    margin-left: 5px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+
+.gallery_img .gallery_cart .cart_span_count {
+    margin: 0 10px 0 7px;
+}
+
+.gallery_instagram {
+    position: absolute;
+    bottom: 7px;
+    right: 15px;
+}
+
+.gallery_instagram i {
+    color: #cbc7bf;
+    font-size: 22px;
+}
+
+.gallery_text p {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    color: #fff;
+    margin: 5px 0 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+
+.gallery_text span {
+    color: #fff;
+    margin-bottom: 10px;
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.1px;
+}
+
+.gallery_modal .modal {
+    --bs-modal-border-radius: 0px !important;
+}
+
+.index_inf_header {
+    border-bottom: 0px !important;
+    position: absolute;
+    right: 5px;
+    top: 0px;
+    z-index: 9;
+}
+
+.index_inf_header button {
+    color: #000000 !important;
+    /* background: rgba(255, 255, 255, 0.2); */
+    box-shadow: 0 0 10px #adadad;
+    padding: 2px 6px;
+    font-size: 14px;
+    border-radius: 0%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 20px;
+    height: 20px;
+}
+
+.modal_body_instagram_text p,
+.modal_ins_name p,
+.modal_ins_name p a {
+    font-size: 13px;
+    color: #0a0a0a;
+    font-weight: 400;
+    letter-spacing: 0%;
+}
+
+.gallery_text {
+    position: absolute;
+    bottom: 0;
+    padding: 0 15px;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    -webkit-transition: opacity 0.8s;
+    -o-transition: opacity 0.8s;
+    transition: opacity 0.8s;
+    width: 100%;
+}
+
+.gallery_item:hover .gallery_text {
+    opacity: 1;
+}
+
+.custom-modal-width {
+    max-width: 70vw;
+    height: 80vh;
+    overflow: hidden;
+}
+
+.custom-modal-width .modal-content {
+    width: 100%;
+    height: 80vh;
+    border-radius: 0px !important;
+}
+
+.custom-modal-width .modal-body {
+    height: 100%;
+}
+
+.gallery_modal_body {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+}
+
+.modal_body_video {
+    height: 100%;
+    width: 100%;
+}
+
+.gallery_modal_top {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    width: 100%;
+    height: 100%;
+}
+
+.modal_body_img {
+    width: 70%;
+    margin-right: 15px;
+    background: #000;
+    height: 100%;
+    border-radius: 5px;
+}
+
+.gallerY_cart_img img,
+.modal_body_img img {
+    width: 100%;
+    height: 100%;
+    -o-object-fit: contain;
+    object-fit: contain;
+    border-radius: 0px;
+    aspect-ratio: 2 / 3;
+}
+
+.modal_body_text {
+    width: 30%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    height: 95%;
+    overflow-y: auto;
+    margin-top: 20px;
+}
+
+.gallery_modal_btn,
+.modal_body_instagram {
+    width: 100%;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+
+.modal_body_instagram {
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin: 30px 0px 30px 0px;
+    text-align: center;
+}
+
+.instagram_part {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.instagram_part img {
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+}
+
+.modal_ins_name_icon img {
+    width: 30px;
+    height: 30px;
+}
+
+.modal_ins_name p a {
+    display: block;
+    font-weight: 500;
+}
+
+.gallery_modal_item {
+    border-bottom: 1px solid #e6e4e4;
+    padding-bottom: 15px;
+}
+
+.modal_body_instagram_text p {
+    line-height: 25px;
+    margin: 5px 0px;
+}
+
+.modal_body_instagram_text {
+    margin-bottom: 30px;
+}
+
+.gallery_modal_products_title_part {
+    text-align: center;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 15px;
+    margin-bottom: 0px;
+}
+
+.gallery_modal_products_title {
+    font-size: 16px;
+    font-weight: 400;
+    color: #0a0a0a;
+    line-height: 100%;
+    letter-spacing: 0%;
+}
+
+.gallery_modal_btn {
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.gallerY_cart_img {
+    width: 20%;
+    height: auto;
+    margin-right: 10px;
+}
+
+.gallerY_cart_btn {
+    width: 80%;
+}
+.gallery_eye {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery_eye svg {
+    opacity: 0.55;
+    transition: opacity 0.3s ease;
+}
+
+.gallery_eye:hover svg {
+    opacity: 1;
+}
+
+.gallery_instagram_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.gallerY_cart_btn p {
+    font-size: 13px;
+    color: #0a0a0a;
+    font-weight: 400;
+    letter-spacing: 0%;
+}
+
+.hidden {
+    display: none;
+}
+
+.gallery_menu ul li::after,
+.gallery_menu ul li:last-child::after {
+    background: #ddd;
+    height: 32px;
+    right: -32px;
+    position: absolute;
+    top: 0px;
+    content: "";
+}
+
+.gallery_menu ul li {
+    padding: 9px 20px;
+    font-size: 13px;
+    font-weight: 400;
+    color: #0a0a0a;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-transform: uppercase;
+}
+
+.gallery_menu ul li.active {
+    background: #222222;
+    color: #fff;
+    font-weight: 400;
+    line-height: 100%;
+    letter-spacing: 0%;
+}
+
+.influncer_text p {
+    font-weight: 400;
+    font-size: 14px;
+    color: #0a0a0a;
+    letter-spacing: 0%;
+    font-style: normal;
+    margin-bottom: 10px;
+}
+
+.influncer_upload {
+    max-width: 250px;
+    margin: 15px auto 5px;
+}
+
+.influncer_upload a {
+    background: #0a0a0a;
+    color: #fff;
+    width: 100%;
+    font-weight: 400;
+    text-align: center;
+    padding: 15px 0px;
+    display: block;
+    font-size: 13px;
+    border-radius: 0px;
+    letter-spacing: 0%;
+    line-height: 100%;
+    border: 1px solid #272727;
+}
+
+.influncer_upload a:hover {
+    background: #ffffff;
+    color: #1b1b1b;
+    border: 1px solid #1b1b1b;
+}
+
+#influncer_body .gallery_items {
+    height: 100% !important;
+}
+
+.clicked {
+    background-color: #f0f0f0;
+}
+
+.gallery_item {
+    overflow: hidden;
+}
+
+.gallery_img {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.img_part {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 369 / 400;
+    overflow: hidden;
+    background: #eee;
+}
+
+.img_part > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Play Button */
+.gallery_play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.gallery_play svg {
+    width: 60px;
+    height: 60px;
+    display: block;
+}
+
+/* Bottom Right Icons */
+.gallery_cart {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 3;
+}
+
+.gallery_eye,
+.gallery_instagram_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.gallery_eye svg,
+.gallery_instagram_icon svg {
+    display: block;
+    opacity: 0.55;
+    transition: opacity 0.3s ease;
+}
+
+/* Hover Effects */
+.gallery_img:hover .img_part > img {
+    transform: scale(1.04);
+}
+
+.gallery_img:hover .gallery_eye svg,
+.gallery_img:hover .gallery_instagram_icon svg {
+    opacity: 1;
+}
+
+/***********===================================================================================================================================================================================================================== Responsive =====================================================================================================================================================================================================================*/
+
+@media (max-width: 1300px) {
+    .custom-modal-width {
+        max-width: 80vw;
+    }
+
+    .gallery_text {
+        padding: 0 10px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .custom-modal-width {
+        max-width: 85vw;
+    }
+}
+
+@media (max-width: 1199px) {
+    .gallery_items {
+        -ms-grid-columns: 1fr 7px 1fr 7px 1fr;
+        grid-template-columns: repeat(4, 1fr);
+        grid-gap: 7px;
+    }
+}
+
+@media (max-width: 991px) {
+    .custom-modal-width {
+        max-width: 95vw;
+    }
+
+    .gallery_items {
+        -ms-grid-columns: 1fr 7px 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        grid-gap: 10px;
+    }
+    .gallerY_cart_btn p {
+        overflow: hidden;
+        display: -webkit-box;
+        text-overflow: ellipsis;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        -ms-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        -ms-flex-line-pack: center;
+        justify-content: center;
+    }
+    .gallerY_cart_btn a {
+        font-size: 10px;
+        padding: 5px 10px;
+        margin-top: 5px;
+    }
+}
+
+@media (max-width: 767px) {
+    #influncer_body .img-mixer {
+        background: #fff;
+        padding: 0px 10px;
+        width: 100%;
+    }
+
+    .trending_text {
+        bottom: -17px;
+        height: 55px;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        -webkit-box-pack: end;
+        -ms-flex-pack: end;
+        justify-content: end;
+    }
+
+    .index_inf_header {
+        right: 20px;
+        top: 20px;
+        width: 15px;
+        height: 15px;
+        background: #fff;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        border-radius: 0;
+    }
+
+    .index_inf_header button {
+        margin: 0 !important;
+    }
+
+    .gallery_img .img_part {
+        overflow: hidden;
+        height: 350px;
+    }
+
+    .gallery_img .img_part iframe {
+        height: 350px !important;
+    }
+
+    .gallery_img .img_part img {
+        height: 350px;
+    }
+
+    .gallery_modal_top {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+    }
+
+    .modal_body_img {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .modal_body_text {
+        width: 100%;
+    }
+
+    .modal_body_instagram {
+        margin: 20px 0 15px;
+    }
+}
+
+@media (max-width: 575px) {
+    .trending_text {
+        bottom: -10px;
+    }
+
+    .custom-modal-width .modal-content {
+        height: 95vh;
+    }
+
+    .gallery_text p {
+    }
+
+    .gallery_text {
+        width: 100%;
+    }
+
+    .gallery_text span {
+        margin-bottom: 10px;
+        margin-top: 5px;
+        display: block;
+        width: 100%;
+    }
+
+    .gallery_items {
+        max-height: 100% !important;
+        -ms-grid-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        grid-gap: 10px;
+        max-height: 705px;
+        overflow: hidden;
+    }
+
+    .index_inf_header {
+        right: 18px;
+        top: 18px;
+        width: 15px;
+        height: 15px;
+        background: #fff;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        border-radius: 0%;
+    }
+    .gallery_img .img_part {
+        height: 300px;
+    }
+    .index_inf_header button {
+        margin: 0px !important;
+        box-shadow: none;
+    }
+    .influncer_upload {
+        max-width: 160px;
+    }
+    .gallery_img .img_part svg {
+        width: 40px;
+    }
+
+    .gallery_img .gallery_cart {
+        bottom: 3px;
+        right: 45px;
+    }
+
+    .gallery_img .gallery_cart svg {
+        width: 25px;
+    }
+    .gallery_instagram svg {
+        width: 20px;
+    }
+
+    .modal_body_img {
+        min-height: 500px;
+    }
+
+    .modal_body_img iframe {
+        height: 465px !important;
+    }
+
+    .modal_body_instagram_text p {
+        line-height: 25px;
+    }
+
+    .gallery_menu ul {
+        margin: 20px 0 15px;
+    }
+
+    .gallery_menu ul li {
+        margin: 0 15px;
+    }
+
+    .gallery_menu ul li::after {
+        height: 25px;
+        right: -17px;
+        top: -2px;
+    }
+
+    .gallery_instagram {
+        bottom: 5;
+        right: 10px;
+    }
+
+    .gallery_modal_btn {
+        position: relative;
+    }
+
+    .img_part .shop_preview svg {
+        width: 25px;
+        height: 25px;
+        margin-right: 0px;
+    }
+
+    .img_part .shop_preview {
+        padding: 3px 6px;
+        width: 35px;
+        height: 32px;
+        line-height: 20px;
+    }
+
+    .influncer_title h1 {
+        font-size: 18px;
+        margin: 20px 0px 15px 0px;
+    }
+
+    .gallery_menu ul li.active {
+        padding: 7px 10px;
+    }
+
+    .gallery_menu ul li {
+        padding: 7px 10px;
+    }
+
+    .gallery_menu ul li::after,
+    .gallery_menu ul li:last-child::after {
+        right: -16px;
+    }
+
+    .influncer_text p {
+        font-size: 13px;
+        padding: 0px 20px;
+    }
+
+    .influncer_upload a {
+        padding: 10px 0px;
+    }
+}
+
+@media (max-width: 320px) {
+    .gallery_menu ul li {
+        margin: 0 10px;
+        font-size: 14px;
+    }
+
+    .gallery_menu ul li::after,
+    .gallery_menu ul li:last-child::after {
+        right: -12px;
+    }
+}
+
+/***********===================================================================================================================================================================================================================== End Responsive =====================================================================================================================================================================================================================*/
+/* Influencer Collaboration */
+
+#enox_influencer_collaboration_wrapper
+    .enox_influencer_collaboration_heading
+    h1 {
+    font-size: 30px;
+    font-weight: 400;
+    color: #0a0a0a;
+    letter-spacing: 0%;
+    line-height: 100%;
+    text-transform: uppercase;
+    display: inline-block;
+    position: relative;
+    margin-bottom: 0;
+}
+#enox_influencer_collaboration_wrapper
+    .enox_influencer_collaboration_heading
+    h1::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 2px;
+    background: #0a0a0a;
+    border-radius: 0px;
+}
+
+#enox_influencer_collaboration_wrapper .enox_influencer_collaboration_heading {
+    text-align: center;
+    margin-bottom: 60px;
+    padding-top: 50px;
+    animation: ec-fadeDown 0.8s ease-out;
+}
+
+.enox_influencer_collaboration_heading h1 {
+    font-size: 48px;
+    font-weight: 800;
+    color: #000;
+    letter-spacing: -1.5px;
+    text-transform: uppercase;
+    display: inline-block;
+    position: relative;
+    margin-bottom: 0;
+}
+
+@media (max-width: 1599px) {
+    #enox_influencer_collaboration_wrapper
+        .enox_influencer_collaboration_heading {
+        margin-bottom: 50px;
+        padding-top: 50px;
+    }
+}
+
+@media (max-width: 575px) {
+    #enox_influencer_collaboration_wrapper
+        .enox_influencer_collaboration_heading
+        h1 {
+        font-size: 22px;
+    }
+    #enox_influencer_collaboration_wrapper
+        .enox_influencer_collaboration_heading {
+        margin-bottom: 40px;
+        padding-top: 30px;
+    }
+}
