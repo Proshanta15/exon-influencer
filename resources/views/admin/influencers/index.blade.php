@@ -6,148 +6,263 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Influencers | Enox</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f6fa;
-            padding: 30px;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-        }
-
-        .header h2 {
-            color: #222;
-        }
-
-        .add-btn {
-            background: #111;
-            color: #fff;
-            padding: 12px 20px;
-            border-radius: 6px;
-            text-decoration: none;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: #fff;
-        }
-
-        th,
-        td {
-            padding: 16px;
-            text-align: left;
-            border-bottom: 1px solid #eee;
-        }
-
-        th {
-            background: #fafafa;
-        }
-
-        .influencer-img {
-            width: 55px;
-            height: 55px;
-            object-fit: cover;
-            border-radius: 6px;
-        }
-
-        .empty-message {
-            text-align: center;
-            padding: 30px;
-            color: #777;
-        }
-    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body>
+<body class="min-h-screen bg-gray-100 p-4 sm:p-6 lg:p-8">
 
-    <div class="container">
+    <div class="mx-auto max-w-7xl">
 
-        <div class="header">
-            <h2>Manage Influencers</h2>
+        <!-- Header -->
+        <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
-            <a href="{{ route('admin.influencers.create') }}" class="add-btn">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">
+                    Manage Influencers
+                </h1>
+
+                <p class="mt-1 text-sm text-gray-500">
+                    Manage influencer information, comments and products.
+                </p>
+            </div>
+
+            <a href="{{ route('admin.influencers.create') }}"
+                class="inline-flex items-center justify-center rounded-lg bg-gray-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gray-700">
                 + Add Influencer
             </a>
+
         </div>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Image</th>
-                    <th>Category</th>
-                    <th>Name</th>
-                    <th>Instagram Name</th>
-                    <th>Instagram Url</th>
-                    <th>Video Url</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                @forelse ($influencers as $influencer)
-                    <tr>
-                        <td>
-                            @if ($influencer->image)
-                                <img src="{{ asset($influencer->image) }}" class="influencer-img"
-                                    alt="{{ $influencer->name }}">
-                            @else
-                                No Image
-                            @endif
-                        </td>
-
-                        <td>{{ $influencer->category_name }}</td>
-
-                        <td>{{ $influencer->name }}</td>
-
-                        <td>{{ $influencer->instagram_name }}</td>
-                        <td>{{ $influencer->instagram_url_link }}</td>
-                        <td>
-                            <div
-                                style="
-                                    max-width: 200px;
-                                    overflow: hidden;
-                                    overflow-wrap: anywhere;
-                                    display: -webkit-box;
-                                    -webkit-line-clamp: 2;
-                                    -webkit-box-orient: vertical;
-                                ">
-                                {{ $influencer->video_url }}
-                            </div>
-                        </td>
-                        <td>Actions coming soon</td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="5" class="empty-message">
-                            No influencers found.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
-
+        <!-- Success Message -->
         @if (session('success'))
-            <div style="background: #d1fae5; color: #065f46; padding: 12px; margin-bottom: 20px; border-radius: 6px;">
+            <div class="mb-6 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
                 {{ session('success') }}
             </div>
         @endif
+
+        <!-- Influencer Cards -->
+        <div class="space-y-6">
+
+            @forelse ($influencers as $influencer)
+
+                <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+
+                    <!-- Influencer Information -->
+                    <div class="flex flex-col gap-5 p-5 sm:flex-row">
+
+                        <!-- Image -->
+                        <div class="shrink-0">
+                            @if ($influencer->image)
+                                <img src="{{ asset($influencer->image) }}" alt="{{ $influencer->name }}"
+                                    class="h-28 w-28 rounded-xl object-cover">
+                            @else
+                                <div
+                                    class="flex h-28 w-28 items-center justify-center rounded-xl bg-gray-100 text-sm text-gray-400">
+                                    No Image
+                                </div>
+                            @endif
+                        </div>
+
+                        <!-- Details -->
+                        <div class="min-w-0 flex-1">
+
+                            <div class="mb-3 flex flex-wrap items-center gap-2">
+
+                                <h2 class="text-xl font-bold text-gray-900">
+                                    {{ $influencer->name }}
+                                </h2>
+
+                                <span
+                                    class="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold capitalize text-blue-700">
+                                    {{ $influencer->category_name }}
+                                </span>
+
+                            </div>
+
+                            <!-- Instagram -->
+                            <div class="mb-2">
+                                <span class="text-sm font-semibold text-gray-600">
+                                    Instagram:
+                                </span>
+
+                                <span class="text-sm text-gray-800">
+                                    {{ $influencer->instagram_name ?: 'Not provided' }}
+                                </span>
+
+                                @if ($influencer->instagram_url_link)
+                                    <a href="{{ $influencer->instagram_url_link }}" target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="ml-2 text-sm font-medium text-blue-600 hover:underline">
+                                        Visit Profile
+                                    </a>
+                                @endif
+                            </div>
+
+                            <!-- Video URL -->
+                            <div class="mb-3">
+                                <p class="mb-1 text-sm font-semibold text-gray-600">
+                                    Video URL
+                                </p>
+
+                                @if ($influencer->video_url)
+                                    <a href="{{ $influencer->video_url }}" target="_blank" rel="noopener noreferrer"
+                                        class="block max-w-2xl break-all text-sm text-blue-600 hover:underline">
+                                        {{ $influencer->video_url }}
+                                    </a>
+                                @else
+                                    <span class="text-sm text-gray-400">
+                                        No video URL
+                                    </span>
+                                @endif
+                            </div>
+
+                            <!-- Date -->
+                            <p class="text-sm text-gray-500">
+                                Date:
+                                {{ $influencer->date ? \Carbon\Carbon::parse($influencer->date)->format('d M Y') : 'Not provided' }}
+                            </p>
+
+                            <!-- Counts -->
+                            <div class="mt-4 flex flex-wrap gap-3">
+
+                                <span class="rounded-md bg-gray-100 px-3 py-2 text-xs font-medium text-gray-700">
+                                    {{ $influencer->comments->count() }} Comments
+                                </span>
+
+                                <span class="rounded-md bg-gray-100 px-3 py-2 text-xs font-medium text-gray-700">
+                                    {{ $influencer->products->count() }} Products
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="flex shrink-0 items-start gap-2">
+
+                            <!-- Edit Button -->
+                            <a href="{{ route('admin.influencers.edit', $influencer->id) }}"
+                                class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                                Edit
+                            </a>
+
+                            <!-- Delete Button -->
+                            <form action="{{ route('admin.influencers.destroy', $influencer->id) }}" method="POST"
+                                onsubmit="return confirm('Are you sure you want to delete this influencer?')">
+
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit"
+                                    class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Comments Section -->
+                    <div class="border-t border-gray-200 bg-gray-50 p-5">
+
+                        <h3 class="mb-3 text-base font-bold text-gray-900">
+                            Comments
+                        </h3>
+
+                        @forelse ($influencer->comments as $comment)
+                            <div class="mb-2 rounded-lg border border-gray-200 bg-white p-3 last:mb-0">
+                                <p class="text-sm leading-6 text-gray-700">
+                                    {{ $comment->comment }}
+                                </p>
+                            </div>
+
+                        @empty
+
+                            <p class="text-sm text-gray-400">
+                                No comments available.
+                            </p>
+                        @endforelse
+
+                    </div>
+
+                    <!-- Products Section -->
+                    <div class="border-t border-gray-200 p-5">
+
+                        <h3 class="mb-4 text-base font-bold text-gray-900">
+                            Products
+                        </h3>
+
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                            @forelse ($influencer->products as $product)
+                                <div class="flex gap-3 rounded-lg border border-gray-200 p-3">
+
+                                    <!-- Product Image -->
+                                    <div class="shrink-0">
+
+                                        @if ($product->product_image)
+                                            <img src="{{ asset($product->product_image) }}"
+                                                alt="{{ $product->product_name }}"
+                                                class="h-20 w-20 rounded-lg object-cover">
+                                        @else
+                                            <div
+                                                class="flex h-20 w-20 items-center justify-center rounded-lg bg-gray-100 text-xs text-gray-400">
+                                                No Image
+                                            </div>
+                                        @endif
+
+                                    </div>
+
+                                    <!-- Product Details -->
+                                    <div class="min-w-0 flex-1">
+
+                                        <h4 class="line-clamp-2 text-sm font-semibold text-gray-900">
+                                            {{ $product->product_name }}
+                                        </h4>
+
+                                        <p class="mt-1 text-xs text-gray-500">
+                                            SKU: {{ $product->sku ?: 'N/A' }}
+                                        </p>
+
+                                        <a href="{{ $product->product_url }}" target="_blank" rel="noopener noreferrer"
+                                            class="mt-2 inline-block break-all text-xs font-medium text-blue-600 hover:underline">
+                                            View Product
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            @empty
+
+                                <p class="text-sm text-gray-400">
+                                    No products available.
+                                </p>
+                            @endforelse
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            @empty
+
+                <div class="rounded-xl border border-gray-200 bg-white p-12 text-center">
+                    <h3 class="text-lg font-semibold text-gray-700">
+                        No influencers found.
+                    </h3>
+
+                    <p class="mt-2 text-sm text-gray-500">
+                        Add your first influencer to get started.
+                    </p>
+                </div>
+
+            @endforelse
+
+        </div>
 
     </div>
 

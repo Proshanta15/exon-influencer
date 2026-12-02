@@ -156,10 +156,10 @@
             </a>
         </div>
         @if ($errors->any())
-            <div style="background: #fee2e2; color: #991b1b; padding: 15px; margin-bottom: 20px; border-radius: 6px;">
-                <strong>Please fix these errors:</strong>
+            <div class="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                <h3 class="mb-2 font-semibold">Please fix the following errors:</h3>
 
-                <ul style="margin: 10px 0 0;">
+                <ul class="list-inside list-disc space-y-1">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
@@ -175,9 +175,9 @@
                 <label>Category</label>
                 <select name="category_name" required>
                     <option value="">Select Category</option>
-                    <option value="women">Women</option>
-                    <option value="men">Men</option>
-                    <option value="kids">Kids</option>
+                    <option value="women" {{ old('category_name') == 'women' ? 'selected' : '' }}>Women</option>
+                    <option value="men" {{ old('category_name') == 'men' ? 'selected' : '' }}>Men</option>
+                    <option value="kids" {{ old('category_name') == 'kids' ? 'selected' : '' }}>Kids</option>
                 </select>
             </div>
 
@@ -188,27 +188,27 @@
 
             <div class="form-group">
                 <label>Influencer Name</label>
-                <input type="text" name="name" required>
+                <input type="text" value="{{ old('name') }}" name="name" required>
             </div>
 
             <div class="form-group">
                 <label>Instagram Username</label>
-                <input type="text" name="instagram_name" required>
+                <input type="text" value="{{ old('instagram_name') }}" name="instagram_name" required>
             </div>
 
             <div class="form-group">
                 <label>Instagram URL</label>
-                <input type="url" name="instagram_url_link" required>
+                <input type="url" value="{{ old('instagram_url_link') }}" name="instagram_url_link" required>
             </div>
 
             <div class="form-group">
                 <label>Video URL</label>
-                <input type="url" name="video_url">
+                <input type="url" value="{{ old('video_url') }}" name="video_url">
             </div>
 
             <div class="form-group">
                 <label>Date</label>
-                <input type="date" name="date" required>
+                <input type="date" value="{{ old('date') }}" name="date" required>
             </div>
             <!-- Comments Section -->
             <div class="form-section">
